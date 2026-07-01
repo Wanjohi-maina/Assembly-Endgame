@@ -1,54 +1,111 @@
-# React + TypeScript + Vite
+# Assembly: Endgame
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Assembly: Endgame is a word-guessing game built with React, TypeScript, and Vite.
 
-Currently, two official plugins are available:
+The player guesses letters to reveal a hidden word. Each wrong guess removes one programming language from the stack. The goal is to guess the word before only Assembly remains.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## Expanding the ESLint configuration
+- Random word selection for each new game
+- On-screen keyboard for letter guesses
+- Correct and incorrect guess styling
+- Programming language chips that track wrong guesses
+- Farewell messages when a language is lost
+- Win and loss game states
+- Confetti when the player wins
+- Screen-reader status updates with `aria-live`
+- New game button after the game ends
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## How the Game Works
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+The game starts with a hidden word and an empty list of guessed letters.
+
+The player wins when every letter in the current word has been guessed
+
+The player loses when the number of wrong guesses reaches the maximum allowed wrong guesses:
+
+The number of guesses left is calculated from the maximum wrong guesses minus the current wrong guess count:
+
+
+## Tech Stack
+
+- React
+- TypeScript
+- Vite
+- CSS
+- clsx
+- react-confetti
+
+## Getting Started
+
+Install dependencies:
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Start the development server:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
+```bash
+npm run dev
 ```
+
+Build for production:
+
+```bash
+npm run build
+```
+
+Preview the production build:
+
+```bash
+npm run preview
+```
+
+Run ESLint:
+
+```bash
+npm run lint
+```
+
+## Project Structure
+
+```txt
+src/
+  App.tsx
+  languages.ts
+  utils.ts
+  words.ts
+  components/
+    AriaLiveStatus.tsx
+    ConfettiContainer.tsx
+    GameStatus.tsx
+    Header.tsx
+    Keyboard.tsx
+    LanguageChips.tsx
+    NewGameButton.tsx
+    WordLetters.tsx
+```
+
+## Main Components
+
+`App.tsx` holds the main game state and derived game values.
+
+`Keyboard.tsx` renders the clickable alphabet buttons and marks correct or wrong guesses.
+
+`WordLetters.tsx` displays the hidden word, revealed letters, and missed letters after a loss.
+
+`LanguageChips.tsx` displays the programming language chips and marks languages as lost.
+
+`GameStatus.tsx` shows farewell, win, and loss messages.
+
+`AriaLiveStatus.tsx` provides screen-reader updates for guesses and the current word state.
+
+## Future Ideas
+
+- Add physical keyboard support
+- Add difficulty levels
+- Track wins and losses
+- Add a hint button
+- Show the correct word more clearly after a loss
+- Split words into categories
