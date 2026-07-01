@@ -9,12 +9,14 @@ import LanguageChips from "./components/LanguageChips";
 import WordLetters from "./components/WordLetters";
 import AriaLiveStatus from "./components/AriaLiveStatus";
 import Keyboard from "./components/Keyboard";
+import HintButton from "./components/HintButton";
 import NewGameButton from "./components/NewGameButton";
 
 export default function AssemblyEndgame() {
     // State values
     const [currentWord, setCurrentWord] = useState<string>(():string => getRandomWord())
     const [guessedLetters, setGuessedLetters] = useState<string[]>([])
+    const [hasUsedHint, setHasUsedHint] = useState<boolean>(false)
 
 
     // Derived values
@@ -40,9 +42,29 @@ export default function AssemblyEndgame() {
         )
     }
 
+    function revealHintLetter():void {
+        if (hasUsedHint || isGameOver) {
+            return
+        }
+
+        const unguessedLetters:string[] = [...new Set(currentWord.split(""))]
+            .filter((letter:string):boolean => !guessedLetters.includes(letter))
+
+        if (unguessedLetters.length === 0) {
+            return
+        }
+
+        const randomIndex:number = Math.floor(Math.random() * unguessedLetters.length)
+        const hintLetter:string = unguessedLetters[randomIndex]
+
+        addGuessedLetter(hintLetter)
+        setHasUsedHint(true)
+    }
+
     function startNewGame():void {
         setCurrentWord(getRandomWord())
         setGuessedLetters([])
+        setHasUsedHint(false)
     }
 
     return (
@@ -82,6 +104,12 @@ export default function AssemblyEndgame() {
                 currentWord={currentWord}
                 isGameOver={isGameOver}
                 addGuessedLetter={addGuessedLetter}
+            />
+
+            <HintButton
+                hasUsedHint={hasUsedHint}
+                isGameOver={isGameOver}
+                revealHintLetter={revealHintLetter}
             />
 
             <NewGameButton

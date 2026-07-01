@@ -131,7 +131,7 @@ section.keyboard {
     gap: 8px;
     justify-content: center;
     max-width: 450px;
-    margin-bottom: 36px;
+    margin-bottom: 20px;
 }
 
 section.keyboard > button {
@@ -166,6 +166,24 @@ button.new-game {
     display: block;
     margin-inline: auto;
     cursor: pointer;
+}
+
+button.hint {
+    background-color: #F9F4DA;
+    color: #262626;
+    border: 1px solid #D7D7D7;
+    border-radius: 4px;
+    min-width: 110px;
+    height: 40px;
+    padding: 6px 12px;
+    display: block;
+    margin-bottom: 36px;
+    cursor: pointer;
+}
+
+button.hint:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
 }
 
 .sr-only {

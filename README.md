@@ -11,6 +11,7 @@ The player guesses letters to reveal a hidden word. Each wrong guess removes one
 - Correct and incorrect guess styling
 - Programming language chips that track wrong guesses
 - Farewell messages when a language is lost
+- One-use hint button that reveals an unguessed letter
 - Win and loss game states
 - Confetti when the player wins
 - Screen-reader status updates with `aria-live`
@@ -81,6 +82,7 @@ src/
     ConfettiContainer.tsx
     GameStatus.tsx
     Header.tsx
+    HintButton.tsx
     Keyboard.tsx
     LanguageChips.tsx
     NewGameButton.tsx
@@ -99,6 +101,8 @@ src/
 
 `GameStatus.tsx` shows farewell, win, and loss messages.
 
+`HintButton.tsx` lets the player reveal one unguessed letter per game.
+
 `AriaLiveStatus.tsx` provides screen-reader updates for guesses and the current word state.
 
 ## Future Ideas
@@ -106,6 +110,4 @@ src/
 - Add physical keyboard support
 - Add difficulty levels
 - Track wins and losses
-- Add a hint button
-- Show the correct word more clearly after a loss
 - Split words into categories
